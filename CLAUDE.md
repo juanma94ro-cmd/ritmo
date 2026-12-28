@@ -17,7 +17,13 @@ La persona dueña no programa: habla en español sencillo, sin tecnicismos.
 - Diseño: Poppins; naranja, lila, crema y verde; salud en vino para mujeres y verde para hombres. Sin pelotas de tenis ni plantillas rosadas. Dibujos SVG propios, no emojis. Letra de 13 px o más, botones de 44 px, sin desbordes a 340 px.
 - El ciclo guía comida, entreno y calorías en mujeres. Los hombres no ven ciclo ni temperatura.
 
+## Pareja (activa)
+- Proyecto de Supabase `ritmo` (gratuito, separado del de Café Payaso, que no se toca), función `pareja` con *Verify JWT* apagado: valida cada petición por su cuenta. Código en `fuente/servidor/`.
+- Solo guarda datos cifrados con el código de la pareja. Dirección en `fuente/servidor/url.txt`.
+- El plan gratuito pausa el proyecto tras una semana sin uso: se reactiva desde Supabase.
+- `fuente/pruebas/probar.sh` prueba sin servidor; `t21.js` con `LIVE=1` prueba el servidor real.
+
 ## Pendiente
-- Conexión automática de pareja: el código está listo e inactivo. Requiere un proyecto gratuito de Supabase **nuevo y separado** de cualquier otro: aplicar `fuente/servidor/tablas.sql`, desplegar `index.ts` como función con *Verify JWT* apagado, escribir su URL en `fuente/servidor/url.txt`, regenerar y revisar las pantallas. El servidor solo guarda datos cifrados.
+- Probar en dos teléfonos reales los avisos de pareja.
 - Probar en teléfonos reales foto, dictado y paso a la app de Claude.
 - Aclarar un cambio pedido en Progreso que llegó cortado.
