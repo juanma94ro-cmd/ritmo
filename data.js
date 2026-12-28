@@ -169,3 +169,58 @@ Subir escaleras|7|C|run|subir escaleras
 Tai chi|3|M|yoga|tai chi`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],met:+a[1],t:a[2],s:a[3],al:a[4].split(',')}});
 const WORK={gym:[['Pierna y glúteo',[['Prensa o sentadilla','3 × 8–12','90 s'],['Peso muerto rumano','3 × 8–12','90 s'],['Hip thrust','3 × 10–12','90 s'],['Curl femoral','2 × 12–15','60 s'],['Plancha','3 × 30 s','45 s']]],['Espalda, pecho y hombro',[['Jalón al pecho','3 × 8–12','90 s'],['Press con mancuernas','3 × 8–12','90 s'],['Remo en polea','3 × 10–12','75 s'],['Press de hombro','2 × 10–12','75 s'],['Elevación lateral','2 × 12–15','60 s']]],['Cuerpo completo',[['Sentadilla goblet','3 × 10–12','75 s'],['Remo con mancuerna','3 × 10 por lado','75 s'],['Zancadas','3 × 10 por lado','75 s'],['Flexiones inclinadas','3 × 8–12','75 s'],['Press Pallof','2 × 12 por lado','45 s']]]],
 casa:[['Pierna y glúteo en casa',[['Sentadilla','3 × 12–15','60 s'],['Puente de glúteo','3 × 15','60 s'],['Zancada atrás','3 × 10 por lado','60 s'],['Elevación de talones','2 × 15','45 s'],['Plancha','3 × 30 s','45 s']]],['Torso en casa',[['Flexiones en pared o suelo','3 × 8–12','75 s'],['Remo con mochila','3 × 12','60 s'],['Press de hombro con botellas','3 × 12','60 s'],['Superman','2 × 12','45 s'],['Bicho muerto','3 × 8 por lado','45 s']]],['Cuerpo completo en casa',[['Sentadilla con mochila','3 × 12','60 s'],['Flexiones inclinadas','3 × 10','60 s'],['Puente a una pierna','3 × 8 por lado','60 s'],['Remo con mochila','3 × 12','60 s'],['Plancha lateral','2 × 20 s por lado','45 s']]]]};
+
+/* Rutinas de fuerza por objetivo: nombre|series|repeticiones|descanso (s)|subida (kg)|músculo principal|secundarios */
+const RUT=Object.fromEntries(Object.entries({gym:`#Torso A
+Press de banca|4|6-10|120|2.5|Pecho|Tríceps,Hombro
+Remo con barra o en máquina|4|8-12|120|2.5|Espalda|Bíceps
+Press de hombro con mancuernas|3|8-12|90|2|Hombro|Tríceps
+Jalón al pecho|3|8-12|90|2.5|Espalda|Bíceps
+Curl de bíceps|3|10-15|60|1|Bíceps|
+Extensión de tríceps en polea|3|10-15|60|2.5|Tríceps|
+#Pierna A
+Sentadilla|4|6-10|150|5|Cuádriceps|Glúteo
+Peso muerto rumano|4|8-12|120|5|Femoral|Glúteo
+Zancadas|3|10-12|90|2|Cuádriceps|Glúteo
+Curl femoral|3|10-15|75|2.5|Femoral|
+Gemelo de pie|4|10-15|60|5|Gemelo|
+Plancha|3|30-60 s|60|0|Abdomen|
+#Torso B
+Press inclinado con mancuernas|4|8-12|120|2|Pecho|Tríceps,Hombro
+Dominadas o jalón cerrado|4|6-10|120|2.5|Espalda|Bíceps
+Aperturas en polea|3|12-15|75|2.5|Pecho|
+Remo en polea|3|10-12|90|2.5|Espalda|Bíceps
+Elevación lateral|4|12-20|60|1|Hombro|
+Curl martillo|3|10-15|60|1|Bíceps|
+Press francés|3|10-15|60|1|Tríceps|
+#Pierna B
+Prensa|4|8-12|120|5|Cuádriceps|Glúteo
+Hip thrust|4|8-12|120|5|Glúteo|Femoral
+Extensión de cuádriceps|3|12-15|75|2.5|Cuádriceps|
+Curl femoral sentado|4|10-15|75|2.5|Femoral|
+Gemelo sentado|4|12-20|60|2.5|Gemelo|
+Elevación de piernas|3|10-15|60|0|Abdomen|`,casa:`#Torso A en casa
+Flexiones|4|8-15|90|0|Pecho|Tríceps,Hombro
+Remo con mochila|4|10-15|90|1|Espalda|Bíceps
+Press de hombro con mochila|3|10-15|75|1|Hombro|Tríceps
+Curl con mochila|3|12-20|60|1|Bíceps|
+Fondos entre sillas firmes|3|8-15|75|0|Tríceps|Pecho
+#Pierna A en casa
+Sentadilla búlgara|4|8-15 por lado|90|1|Cuádriceps|Glúteo
+Peso muerto a una pierna|4|10-15 por lado|75|1|Femoral|Glúteo
+Sentadilla con mochila|3|12-20|75|1|Cuádriceps|Glúteo
+Gemelo a una pierna|4|12-20 por lado|45|0|Gemelo|
+Plancha|3|30-60 s|60|0|Abdomen|
+#Torso B en casa
+Flexiones con pies elevados|4|8-15|90|0|Pecho|Tríceps,Hombro
+Remo a una mano con mochila|4|10-15 por lado|75|1|Espalda|Bíceps
+Flexiones en pica|3|6-12|90|0|Hombro|Tríceps
+Flexiones con manos juntas|3|8-15|75|0|Tríceps|Pecho
+Curl martillo con mochila|3|12-20|60|1|Bíceps|
+#Pierna B en casa
+Zancada atrás con mochila|4|10-15 por lado|90|1|Cuádriceps|Glúteo
+Hip thrust con mochila|4|12-20|75|1|Glúteo|Femoral
+Curl femoral deslizando|3|8-15|75|0|Femoral|Glúteo
+Gemelo en escalón|4|12-20|45|0|Gemelo|
+Elevación de piernas|3|10-15|60|0|Abdomen|`}).map(([k,t])=>[k,t.split('#').slice(1).map(b=>{const l=b.trim().split('\n');return{n:l[0],e:l.slice(1).map(x=>{const a=x.split('|'),r=a[2].match(/\d+/g).map(Number);return{n:a[0],s:+a[1],lo:r[0],hi:r[1],u:/ s$/.test(a[2])?'s':'',side:/por lado/.test(a[2]),d:+a[3],up:+a[4],m:a[5],m2:a[6]?a[6].split(','):[]}})}})]));
+const MUS=['Pecho','Espalda','Hombro','Bíceps','Tríceps','Cuádriceps','Femoral','Glúteo','Gemelo','Abdomen'];

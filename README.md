@@ -2,7 +2,7 @@
 
 Diario personal de ciclo, comida, agua, ejercicio, sueño, digestión, chequeos y meditación. Se instala desde el navegador en iPhone y Android, y funciona sin internet.
 
-Los datos de cada persona se guardan solo en su dispositivo. Este repositorio no contiene datos de nadie.
+Los datos de cada persona se guardan solo en su dispositivo. En Pareja, cada quien elige qué enviar y lo envía por su cuenta. Este repositorio no contiene datos de nadie.
 
 Ritmo orienta, no diagnostica, y no sustituye a un profesional de salud.
 
