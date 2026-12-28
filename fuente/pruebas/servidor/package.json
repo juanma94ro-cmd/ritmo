@@ -1,0 +1,19 @@
+{
+  "name": "srvfn",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "deno": "^2.9.10",
+    "pglite-server": "^0.1.6",
+    "postgres": "^4.4.0",
+    "web-push": "^4.0.0"
+  }
+}
