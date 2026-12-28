@@ -79,6 +79,7 @@ salsat|Salsa de tomate||salsa de tomate,tomate frito|75|1.5|9|3.5|G|60|1|
 salsa|Salsa cremosa||salsa,salsa rosa,alioli,salsa cesar|400|1.5|7|40|G|20|1|lh
 azucar|Azúcar o miel||azucar,miel,panela|390|0|98|0|D|7|1|
 mermelada|Mermelada||mermelada|250|0.4|62|0.1|D|20|1|b
+takis|Takis||takis,taquis,taki|520|7|61|28|D|28|1|
 doritos|Doritos||dorito,nachos|498|7|60|25|D|42|1|
 chips|Patatas de bolsa|Papas de paquete|patatas de bolsa,papas de paquete,patatas chips|536|6.5|51|34|D|40|1|
 fritas|Patatas fritas|Papas a la francesa|patatas fritas,papas fritas,papas a la francesa|310|3.5|41|15|D|130|1|
@@ -171,7 +172,7 @@ const WORK={gym:[['Pierna y glúteo',[['Prensa o sentadilla','3 × 8–12','90 s
 casa:[['Pierna y glúteo en casa',[['Sentadilla','3 × 12–15','60 s'],['Puente de glúteo','3 × 15','60 s'],['Zancada atrás','3 × 10 por lado','60 s'],['Elevación de talones','2 × 15','45 s'],['Plancha','3 × 30 s','45 s']]],['Torso en casa',[['Flexiones en pared o suelo','3 × 8–12','75 s'],['Remo con mochila','3 × 12','60 s'],['Press de hombro con botellas','3 × 12','60 s'],['Superman','2 × 12','45 s'],['Bicho muerto','3 × 8 por lado','45 s']]],['Cuerpo completo en casa',[['Sentadilla con mochila','3 × 12','60 s'],['Flexiones inclinadas','3 × 10','60 s'],['Puente a una pierna','3 × 8 por lado','60 s'],['Remo con mochila','3 × 12','60 s'],['Plancha lateral','2 × 20 s por lado','45 s']]]]};
 
 /* Rutinas de fuerza por objetivo: nombre|series|repeticiones|descanso (s)|subida (kg)|músculo principal|secundarios */
-const RUT=Object.fromEntries(Object.entries({gym:`#Torso A
+const RUT=Object.fromEntries(Object.entries({gym:`#Brazo y torso A
 Press de banca|4|6-10|120|2.5|Pecho|Tríceps,Hombro
 Remo con barra o en máquina|4|8-12|120|2.5|Espalda|Bíceps
 Press de hombro con mancuernas|3|8-12|90|2|Hombro|Tríceps
@@ -185,7 +186,7 @@ Zancadas|3|10-12|90|2|Cuádriceps|Glúteo
 Curl femoral|3|10-15|75|2.5|Femoral|
 Gemelo de pie|4|10-15|60|5|Gemelo|
 Plancha|3|30-60 s|60|0|Abdomen|
-#Torso B
+#Brazo y torso B
 Press inclinado con mancuernas|4|8-12|120|2|Pecho|Tríceps,Hombro
 Dominadas o jalón cerrado|4|6-10|120|2.5|Espalda|Bíceps
 Aperturas en polea|3|12-15|75|2.5|Pecho|
@@ -199,7 +200,21 @@ Hip thrust|4|8-12|120|5|Glúteo|Femoral
 Extensión de cuádriceps|3|12-15|75|2.5|Cuádriceps|
 Curl femoral sentado|4|10-15|75|2.5|Femoral|
 Gemelo sentado|4|12-20|60|2.5|Gemelo|
-Elevación de piernas|3|10-15|60|0|Abdomen|`,casa:`#Torso A en casa
+Elevación de piernas|3|10-15|60|0|Abdomen|
+#Glúteo y pierna
+Hip thrust con barra|4|8-12|120|5|Glúteo|Femoral
+Sentadilla búlgara con mancuernas|3|8-12 por lado|90|2|Glúteo|Cuádriceps
+Peso muerto rumano|3|8-12|120|5|Femoral|Glúteo
+Abducción en máquina|3|12-20|60|2.5|Glúteo|
+Extensión de cuádriceps|3|12-15|75|2.5|Cuádriceps|
+Gemelo de pie|3|10-15|60|5|Gemelo|
+#Cuerpo completo
+Prensa|3|8-12|120|5|Cuádriceps|Glúteo
+Jalón al pecho|3|8-12|90|2.5|Espalda|Bíceps
+Peso muerto rumano|3|8-12|120|5|Femoral|Glúteo
+Press inclinado con mancuernas|3|8-12|90|2|Pecho|Tríceps,Hombro
+Elevación lateral|3|12-20|60|1|Hombro|
+Plancha|3|30-60 s|60|0|Abdomen|`,casa:`#Brazo y torso A en casa
 Flexiones|4|8-15|90|0|Pecho|Tríceps,Hombro
 Remo con mochila|4|10-15|90|1|Espalda|Bíceps
 Press de hombro con mochila|3|10-15|75|1|Hombro|Tríceps
@@ -211,7 +226,7 @@ Peso muerto a una pierna|4|10-15 por lado|75|1|Femoral|Glúteo
 Sentadilla con mochila|3|12-20|75|1|Cuádriceps|Glúteo
 Gemelo a una pierna|4|12-20 por lado|45|0|Gemelo|
 Plancha|3|30-60 s|60|0|Abdomen|
-#Torso B en casa
+#Brazo y torso B en casa
 Flexiones con pies elevados|4|8-15|90|0|Pecho|Tríceps,Hombro
 Remo a una mano con mochila|4|10-15 por lado|75|1|Espalda|Bíceps
 Flexiones en pica|3|6-12|90|0|Hombro|Tríceps
@@ -222,5 +237,18 @@ Zancada atrás con mochila|4|10-15 por lado|90|1|Cuádriceps|Glúteo
 Hip thrust con mochila|4|12-20|75|1|Glúteo|Femoral
 Curl femoral deslizando|3|8-15|75|0|Femoral|Glúteo
 Gemelo en escalón|4|12-20|45|0|Gemelo|
-Elevación de piernas|3|10-15|60|0|Abdomen|`}).map(([k,t])=>[k,t.split('#').slice(1).map(b=>{const l=b.trim().split('\n');return{n:l[0],e:l.slice(1).map(x=>{const a=x.split('|'),r=a[2].match(/\d+/g).map(Number);return{n:a[0],s:+a[1],lo:r[0],hi:r[1],u:/ s$/.test(a[2])?'s':'',side:/por lado/.test(a[2]),d:+a[3],up:+a[4],m:a[5],m2:a[6]?a[6].split(','):[]}})}})]));
+Elevación de piernas|3|10-15|60|0|Abdomen|
+#Glúteo y pierna en casa
+Hip thrust con mochila|4|12-20|75|1|Glúteo|Femoral
+Sentadilla búlgara|3|8-15 por lado|90|1|Cuádriceps|Glúteo
+Peso muerto a una pierna|3|10-15 por lado|75|1|Femoral|Glúteo
+Patada de glúteo|3|15-20 por lado|45|0|Glúteo|
+Abducción tumbada|3|15-20 por lado|45|0|Glúteo|
+#Cuerpo completo en casa
+Sentadilla con mochila|3|12-20|75|1|Cuádriceps|Glúteo
+Flexiones|3|8-15|90|0|Pecho|Tríceps,Hombro
+Remo con mochila|3|10-15|90|1|Espalda|Bíceps
+Hip thrust con mochila|3|12-20|75|1|Glúteo|Femoral
+Press de hombro con mochila|3|10-15|75|1|Hombro|Tríceps
+Plancha|3|30-60 s|60|0|Abdomen|`}).map(([k,t])=>[k,t.split('#').slice(1).map(b=>{const l=b.trim().split('\n');return{n:l[0],e:l.slice(1).map(x=>{const a=x.split('|'),r=a[2].match(/\d+/g).map(Number);return{n:a[0],s:+a[1],lo:r[0],hi:r[1],u:/ s$/.test(a[2])?'s':'',side:/por lado/.test(a[2]),d:+a[3],up:+a[4],m:a[5],m2:a[6]?a[6].split(','):[]}})}})]));
 const MUS=['Pecho','Espalda','Hombro','Bíceps','Tríceps','Cuádriceps','Femoral','Glúteo','Gemelo','Abdomen'];
