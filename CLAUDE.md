@@ -4,7 +4,7 @@ App web instalable (PWA) de ciclo, comida, entreno y bienestar, sin costo. JavaS
 La persona dueña no programa: habla en español sencillo, sin tecnicismos.
 
 ## Dónde está cada cosa
-- `fuente/`: código que se edita (`app.js`, `data.js`, `red.js`, `index.html`).
+- `fuente/`: código que se edita (`app.js`, `data.js`, `dibujos.js`, `red.js`, `index.html`).
 - La raíz es la versión publicada. No la edites a mano: `python3 fuente/build_web.py` la genera y cambia la versión de `sw.js`.
 - Pruebas: `bash fuente/pruebas/probar.sh`. Todas deben terminar en `[]` o `true`.
 - Publicar: enviar a `main`. GitHub Pages sirve https://juanma94ro-cmd.github.io/ritmo/
@@ -16,6 +16,10 @@ La persona dueña no programa: habla en español sencillo, sin tecnicismos.
 - Tono amable, sin castigos ni compensaciones. No diagnosticar.
 - Diseño: Poppins; naranja, lila, crema y verde; salud en vino para mujeres y verde para hombres. Sin pelotas de tenis ni plantillas rosadas. Dibujos SVG propios, no emojis. Letra de 13 px o más, botones de 44 px, sin desbordes a 340 px.
 - El ciclo guía comida, entreno y calorías en mujeres. Los hombres no ven ciclo ni temperatura.
+
+- El día no termina a medianoche: `hoy()` sigue en el día anterior hasta las 5 a. m., hasta que se anota el sueño o se toca *Ya me voy a dormir*. No usar `new Date()` para saber el día.
+- En mujeres con ciclo la semana de entreno se arma según la fase de cada fecha (`semF`): 2 días en la regla, 4 como mucho en la lútea.
+- El aprendizaje (`learn`) se calcula solo en el celular y solo si la persona lo autorizó (`profile.auth.ap`). No hay recogida central de datos: haría falta otra autorización, servidor y revisión legal.
 
 ## Pareja (activa)
 - Proyecto de Supabase `ritmo` (gratuito, separado del de Café Payaso, que no se toca), función `pareja` con *Verify JWT* apagado: valida cada petición por su cuenta. Código en `fuente/servidor/`.

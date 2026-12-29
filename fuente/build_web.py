@@ -12,9 +12,9 @@ if len(sys.argv)>1:W=pathlib.Path(sys.argv[1]);RU=sys.argv[2]
 if RU:h=h.replace(' data-web="1"',f' data-web="1" data-red="{RU}"')
 assert 'data-web' in h and 'googleapis' not in h and 'claude:search' not in h
 (W/'index.html').write_text(h)
-for f in('app.js','red.js','data.js','sohum.js','zxing.min.js'):shutil.copy(S/f,W/f)
+for f in('app.js','red.js','data.js','dibujos.js','sohum.js','zxing.min.js'):shutil.copy(S/f,W/f)
 (W/'manifest.webmanifest').write_text(json.dumps({"name":"Ritmo","short_name":"Ritmo","description":"Diario personal de ciclo, comida, agua, ejercicio, sueño y bienestar.","lang":"es","start_url":"./","scope":"./","id":"./","display":"standalone","orientation":"portrait","background_color":"#3a0610","theme_color":"#2b150c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
-A=['index.html','app.js','red.js','data.js','sohum.js','zxing.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png']+[f'fonts/poppins-{w}.woff2' for w in(400,500,600,700,800)]
+A=['index.html','app.js','red.js','data.js','dibujos.js','sohum.js','zxing.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png']+[f'fonts/poppins-{w}.woff2' for w in(400,500,600,700,800)]
 v=hashlib.sha256(b''.join((W/f).read_bytes() for f in A)).hexdigest()[:10]
 (W/'sw.js').write_text(f"""// Guarda la app para usarla sin internet. Cada versión nueva cambia V.
 const V='ritmo-{v}',A={json.dumps(['./']+A)};

@@ -2,7 +2,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 p.setDefaultTimeout(3000);const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&!/ERR_|font/i.test(m.text())&&er.push(m.text()));
 const O='/tmp/ritmo/';const sh=(n,f=true)=>p.screenshot({path:O+n+'.png',fullPage:f});
 await p.goto('file:///tmp/ritmo/src/index.html');const c=v=>p.click(`[data-v="${v}"]`),nx=()=>p.click('[data-a=next]');
-await sh('o0');await nx();console.log(await p.textContent('[role=alert]'));
+await p.click('[data-a=apd][data-v="1"]');await p.click('[data-a=autok]');await sh('o0');await nx();console.log(await p.textContent('[role=alert]'));
 await p.fill('#q-name','Prueba');await p.selectOption('#q-country','España');await c('sex|f');await p.fill('#q-birth','1996');await p.fill('#q-height','165');await nx();
 for(const[k,v]of Object.entries({weight:'64,5',waist:76,neck:33,hip:100}))await p.fill('#q-'+k,''+v);await nx();
 await c('horm|no');const d=new Date(Date.now()-12*864e5).toISOString().slice(0,10);await p.locator('[data-a=pday]:not([disabled])').nth(5).click();await nx();
