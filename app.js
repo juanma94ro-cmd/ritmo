@@ -68,7 +68,10 @@ const slots=()=>SL[P().meals]||SL[3];
 const left=d=>{const a=slots(),i=cur===hoy()?a.indexOf(nowSlot()):0;return a.filter((s,j)=>j>=i&&!d.skip.includes(s)&&!d.food.some(f=>f.slot===s))};
 
 /* ---------- ciclo ---------- */
-function starts(){const r=dates().filter(s=>S['d-'+s].feel?.per&&!S['d-'+add(s,-1)]?.feel?.per);const l=S.profile?.lastPer;if(l&&!r.some(x=>Math.abs(diff(x,l))<8))r.push(l);
+/* Los cálculos del ciclo se reutilizan mientras no cambien los registros (CC se vacía al guardar y al dibujar). */
+let MK=null,MV={};const memo=(k,f)=>{if(MK!==CC){MK=CC;MV={}}return k in MV?MV[k]:MV[k]=f()};
+const starts=()=>memo('st',starts0).slice();
+function starts0(){const r=dates().filter(s=>S['d-'+s].feel?.per&&!S['d-'+add(s,-1)]?.feel?.per);const l=S.profile?.lastPer;if(l&&!r.some(x=>Math.abs(diff(x,l))<8))r.push(l);
  const o=[];r.sort().forEach(x=>{if(!o.length||diff(x,o[o.length-1])>12)o.push(x)});return o}
 let CC={};
 function cycle(s){return s in CC?CC[s]:CC[s]=cyc0(s)}
@@ -78,8 +81,8 @@ function shift(st,to){const o=temps(st,to).filter(x=>!x.no),mean=v=>sum(v,x=>x.v
 function cyc0(s){const p=S.profile;if(!p||p.sex!=='f'||p.horm==='si'||p.horm==='no-periodo'||(p.cond||[]).includes('Embarazo'))return null;
  const F=x=>S['d-'+x]?.feel||{},a=starts(),avg=v=>v.length?Math.round(sum(v,x=>x)/v.length):0;
  const gs=a.slice(1).map((x,i)=>diff(x,a[i])).filter(g=>g>19&&g<((p.cond||[]).includes('Ovario poliquístico')?91:46)).slice(-6);let len=avg(gs)||p.cyc||28;
- const mark=(st,k,to)=>{for(let i=0;i<to;i++)if(F(add(st,i))[k])return i+1;return 0};
- const sh=x=>{const nx=a.find(y=>y>x);return shift(x,nx?add(nx,-1):hoy())},ovu=x=>mark(x,'ov',75)||sh(x)?.day||0;
+ const mark=(st,k,to)=>memo(k+to+st,()=>{for(let i=0;i<to;i++)if(F(add(st,i))[k])return i+1;return 0});
+ const sh=x=>memo('sh'+x,()=>{const nx=a.find(y=>y>x);return shift(x,nx?add(nx,-1):hoy())}),ovu=x=>mark(x,'ov',75)||sh(x)?.day||0;
  const lut=cl(avg(a.slice(0,-1).map((x,i)=>{const o=ovu(x);return o>7?diff(a[i+1],x)-o+1:0}).filter(x=>x>8&&x<18))||14,9,17);
  const st=a.filter(x=>x<=s).pop();if(!st)return null;let n=diff(s,st)+1;const real=diff(hoy(),st)+1;if(real>len+30)return{old:true,len};
  const ends=a.map(x=>mark(x,'pend',13)-1).filter(x=>x>0),me=mark(st,'pend',13)-1,mo=mark(st,'ov',75),tp=mo>7?null:sh(st),om=mo||tp?.day||0;const av=len;let pl=me>0?me:avg(ends.slice(-4))||p.perLen||5,ov=Math.max(pl+3,len-lut);
@@ -100,14 +103,15 @@ folicular:{eat:'Proteína en cada comida, cereales integrales o patata alrededor
  ids:'salmon,sardina,pavo,garbanzo,lenteja,tofu,skyr,yogurg,batata,avena,arrozi,quinoa,patata,pani,espinaca,calabacin,judiav,champi,platano,manzana,pera'}};
 const eatT=ph=>{const a=P().allergy||[],h=x=>a.includes(x),v=h('Vegetariana')||h('Vegana');let t=PLAN[ph].eat;if(h('Lactosa')||h('Vegana'))t=t.replace('lácteos o tofu',h('Soja')?'bebida vegetal con calcio':'tofu o bebida vegetal con calcio');else if(h('Soja'))t=t.replace('lácteos o tofu','lácteos');if(v)t=t.replace('lentejas, carne o espinacas','lentejas, garbanzos o espinacas');if(v||h('Pescado'))t=t.replace('Suma pescado azul, comida','Suma comida').replace('pescado azul, ','');if(h('Frutos secos'))t=t.replace('frutos secos','semillas');return t};
 const LV=['Suave','Moderada','Alta'],flow=['','Ligero','Medio','Abundante'];
-function phDays(ph){return dates().filter(x=>cycle(x)?.ph===ph).map(day)}
+function phDays(ph){return memo('ph'+ph,()=>dates().filter(x=>cycle(x)?.ph===ph).map(day))}
 function tuned(ph,pre){const a=phDays(ph),en=a.filter(d=>d.feel.en).map(d=>d.feel.en),m=en.length>=4?sum(en,x=>x)/en.length:0;let lv=PLAN[ph].lv-(pre?1:0),note='';
  if(m>=3.8&&lv<2){lv++;note=`Subí la intensidad: en esta fase tu energía media es ${N(m,1)} de 5.`}else if(m&&m<=2.4&&lv>0){lv--;note=`Bajé la intensidad: en esta fase tu energía media es ${N(m,1)} de 5.`}
  const dc=note?0:carga(ph);if(dc<=-.6&&lv>0){lv--;note='Bajé la intensidad: en esta fase, al día siguiente de entrenar sueles tener menos energía.'}const c={};a.forEach(d=>(d.feel.tags||[]).forEach(t=>c[t]=(c[t]||0)+1));const sy=Object.entries(c).filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0].toLowerCase());return{lv:cl(lv,0,2),note,sy,n:a.length}}
 const DIG=['Dolor de barriga','Daño de estómago','Hinchazón'],SICK=['Gripa o resfriado','Fiebre','Defensas bajas'];
 const SYM=[...DIG,...SICK,'Cólicos','Dolor de cabeza','Cansancio','Dormí mal','Estrés','Antojos','Dolor muscular'];
 const tg=d=>d.feel.tags||[];
-function insights(){const ds=dates().map(s=>({s,d:day(s),c:cycle(s)})),o=[];
+const insights=()=>memo('in',insights0);
+function insights0(){const ds=dates().map(s=>({s,d:day(s),c:cycle(s)})),o=[];
  for(const h in PH){const a=ds.filter(x=>x.c?.ph===h),dg=a.filter(x=>tg(x.d).some(t=>DIG.includes(t))).length;if(dg>=3&&dg/a.length>=.4)o.push(`${PH[h]}: registraste molestias de estómago ${dg} de ${a.length} días anotados.`);
   const en=a.filter(x=>x.d.feel.en);if(en.length>=4){const m=sum(en,x=>x.d.feel.en)/en.length;o.push(`${PH[h]}: tu energía media es ${N(m,1)} de 5.`)}}
  const fd=ds.filter(x=>x.d.food.length),bad=fd.filter(x=>tg(x.d).some(t=>DIG.includes(t)));
