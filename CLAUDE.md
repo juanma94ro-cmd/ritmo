@@ -25,9 +25,11 @@ La persona dueña no programa: habla en español sencillo, sin tecnicismos.
 - Proyecto de Supabase `ritmo` (gratuito, separado del de Café Payaso, que no se toca), función `pareja` con *Verify JWT* apagado: valida cada petición por su cuenta. Código en `fuente/servidor/`.
 - Solo guarda datos cifrados con el código de la pareja. Dirección en `fuente/servidor/url.txt`.
 - El plan gratuito pausa el proyecto tras una semana sin uso: se reactiva desde Supabase.
+- Se comparte con dibujos (`PIC`, `estCard`) y le aparece una tarjeta con un solo consejo. Sin WhatsApp ni mensajes escritos, a pedido de la dueña.
 - `fuente/pruebas/probar.sh` prueba sin servidor; `t21.js` con `LIVE=1` prueba el servidor real.
 
 ## Pendiente
+- Más adelante la dueña quiere un chat dentro de Pareja; por ahora no.
 - Probar en dos teléfonos reales los avisos de pareja.
 - Probar en teléfonos reales foto, dictado y paso a la app de Claude.
 - Aclarar un cambio pedido en Progreso que llegó cortado.
