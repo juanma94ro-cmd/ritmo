@@ -13,6 +13,8 @@ if RU:h=h.replace(' data-web="1"',f' data-web="1" data-red="{RU}"')
 assert 'data-web' in h and 'googleapis' not in h and 'claude:search' not in h
 (W/'index.html').write_text(h)
 for f in('app.js','red.js','data.js','dibujos.js','sohum.js','zxing.min.js'):shutil.copy(S/f,W/f)
+# Lector de la foto del reloj: pesa 7 MB y solo se descarga al usarlo, por eso no va en la lista de sw.js.
+shutil.copytree(S/'lector',W/'lector',dirs_exist_ok=True)
 (W/'manifest.webmanifest').write_text(json.dumps({"name":"Ritmo","short_name":"Ritmo","description":"Diario personal de ciclo, comida, agua, ejercicio, sueño y bienestar.","lang":"es","start_url":"./","scope":"./","id":"./","display":"standalone","orientation":"portrait","background_color":"#3a0610","theme_color":"#2b150c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
 A=['index.html','app.js','red.js','data.js','dibujos.js','sohum.js','zxing.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png']+[f'fonts/poppins-{w}.woff2' for w in(400,500,600,700,800)]
 v=hashlib.sha256(b''.join((W/f).read_bytes() for f in A)).hexdigest()[:10]
@@ -31,10 +33,10 @@ self.addEventListener('notificationclick',e=>{{e.notification.close();e.waitUnti
 
 Diario personal de ciclo, comida, agua, ejercicio, sueño, digestión, chequeos y meditación. Se instala desde el navegador en iPhone y Android, y funciona sin internet.
 
-Los datos de cada persona se guardan solo en su dispositivo. En Pareja, cada quien elige qué enviar y lo envía por su cuenta. Este repositorio no contiene datos de nadie.
+Los datos de cada persona se guardan solo en su dispositivo. En Pareja, cada quien elige qué compartir y viaja cifrado. Este repositorio no contiene datos de nadie.
 
 Ritmo orienta, no diagnostica, y no sustituye a un profesional de salud.
 
-Incluye [ZXing](https://github.com/zxing-js/library) (MIT) y la letra [Poppins](https://fonts.google.com/specimen/Poppins) (SIL OFL 1.1). Los datos de productos por código de barras vienen de [Open Food Facts](https://world.openfoodfacts.org) (ODbL).
+Incluye [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), [ZXing](https://github.com/zxing-js/library) (MIT) y la letra [Poppins](https://fonts.google.com/specimen/Poppins) (SIL OFL 1.1). Los datos de productos por código de barras vienen de [Open Food Facts](https://world.openfoodfacts.org) (ODbL).
 """)
 print('ok',v)

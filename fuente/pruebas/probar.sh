@@ -6,4 +6,4 @@ mkdir -p $T/srv; ln -sfn "$F" $T/src; rm -rf $T/web; mkdir $T/web; cp -r "$R"/*.
 # De 0 a 5 a. m. la app sigue en el día anterior: las pruebas usan una zona donde ya amaneció con la misma fecha.
 [ "$(date -u +%H)" -lt 5 ] && export TZ=Etc/GMT-6 || export TZ=UTC
 for t in t2 t3 t5 t6 t7 t9 t10 t11 t12 t15 t16 t18 t19 t20 test4; do (echo "$t $(timeout 58 node $t.js 2>&1 | tail -1 | cut -c1-300)" >o.$t)& L="$L $!"; done
-wait $L; for t in t22 t23; do echo "$t $(timeout 58 node $t.js 2>&1 | tail -1 | cut -c1-300)" >o.$t; done; kill $S; cat o.*
+wait $L; for t in t22 t23 t24; do echo "$t $(timeout 58 node $t.js 2>&1 | tail -1 | cut -c1-300)" >o.$t; done; kill $S; cat o.*

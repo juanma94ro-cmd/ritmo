@@ -21,8 +21,14 @@ La persona dueña no programa: habla en español sencillo, sin tecnicismos.
 - En mujeres con ciclo la semana de entreno se arma según la fase de cada fecha (`semF`): 2 días en la regla, 4 como mucho en la lútea.
 - El aprendizaje (`learn`) se calcula solo en el celular y solo si la persona lo autorizó (`profile.auth.ap`). No hay recogida central de datos: haría falta otra autorización, servidor y revisión legal.
 
+- Poco texto: lo principal a la vista y el resto en `fold()` (secciones plegables). Las pruebas las abren con `abre.js`.
+- Qué entrenar lo decide `sug()` (sobre `rec()`): fase, energía y sueño (`sue()`), con los deportes de la persona y una sola razón.
+- Foto del reloj: se lee en el celular con Tesseract (`fuente/lector/`, 7 MB, solo se descarga al usarla) y `leeReloj()`. La persona revisa antes de guardar.
+- Foto de comida: pasa por la app de Claude de la persona (compartir y pegar). Hacerlo automático necesita un servicio de IA con clave guardada en el servidor, nunca aquí.
+
 ## Pareja (activa)
 - Proyecto de Supabase `ritmo` (gratuito, separado del de Café Payaso, que no se toca), función `pareja` con *Verify JWT* apagado: valida cada petición por su cuenta. Código en `fuente/servidor/`.
+- De ida y vuelta con un solo código: el segundo canal sale del código + `~` (`abreV`, `miK`, `RED.llave`). El servidor no cambió.
 - Solo guarda datos cifrados con el código de la pareja. Dirección en `fuente/servidor/url.txt`.
 - El plan gratuito pausa el proyecto tras una semana sin uso: se reactiva desde Supabase.
 - Se comparte con dibujos (`PIC`, `estCard`) y le aparece una tarjeta con un solo consejo. Sin WhatsApp ni mensajes escritos, a pedido de la dueña.

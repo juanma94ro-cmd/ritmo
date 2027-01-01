@@ -1,11 +1,11 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}});
-p.setDefaultTimeout(3000);const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&!/ERR_|font/i.test(m.text())&&er.push(m.text()));
+p.setDefaultTimeout(3000);await require('./abre.js')(p);const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&!/ERR_|font/i.test(m.text())&&er.push(m.text()));
 const O='/tmp/ritmo/';const sh=(n,f=true)=>p.screenshot({path:O+n+'.png',fullPage:f});
 await p.goto('file:///tmp/ritmo/src/index.html');const c=v=>p.click(`[data-v="${v}"]`),nx=()=>p.click('[data-a=next]');
 await p.click('[data-a=apd][data-v="1"]');await p.click('[data-a=autok]');await sh('o0');await nx();console.log(await p.textContent('[role=alert]'));
 await p.fill('#q-name','Prueba');await p.selectOption('#q-country','España');await c('sex|f');await p.fill('#q-birth','1996');await p.fill('#q-height','165');await nx();
 for(const[k,v]of Object.entries({weight:'64,5',waist:76,neck:33,hip:100}))await p.fill('#q-'+k,''+v);await nx();
-await c('horm|no');const d=new Date(Date.now()-12*864e5).toISOString().slice(0,10);await p.locator('[data-a=pday]:not([disabled])').nth(5).click();await nx();
+await c('horm|no');const d=new Date(Date.now()-12*864e5).toISOString().slice(0,10);await p.click('[data-a=pcmv][data-v="-1"]');await p.locator('[data-a=pday]:not([disabled])').nth(-8).click();await nx();
 await c('sports|Gimnasio');await c('sports|Yoga');await p.fill('#q-sq','petanca');await p.click('[data-a=addsp]');await c('life|sentada');await c('level|medio');await sh('o3');await nx();await nx();await sh('o5');await nx();await c('weeks|4');await sh('o6');await nx();
 console.log(await p.evaluate(()=>['Me comí unos Doritos y un banano mediano','200 g de pollo con arroz y una cucharada de aceite, 2 vasos de agua','hoy no desayuné pero comí dos huevos con pan integral','caminé 45 minutos suave','gimnasio 1 hora pesado','caminé 45 minutos y quemé 180 calorías','café con leche y una coca cola zero','tengo gripa y me dolió la barriga, no quiero ir al gimnasio','1,5 litros de agua','me tomé un té. Te cuento que corrí 1 hora y media','pollo 150 gramos sin salsa'].map(t=>{const r=__t.parse(t);return t+' => '+r.food.map(f=>f.n+' '+f.g).join(', ')+' | W'+r.water+' | '+r.ex.map(x=>x.n+' '+x.min+' '+x.k)+' | '+r.tags+' '+(r.skip||'')+(r.rest?' rest':'')}).join('\n')));
 await p.click('nav [data-v=comida]');await p.fill('#txt','Me comí unos Doritos y un banano mediano');await p.click('[data-a=tell]');await p.waitForTimeout(100);await sh('rev');await p.click('[data-a=psave]');await p.click('nav [data-v=hoy]');await p.locator('[data-a=water]').first().click();
